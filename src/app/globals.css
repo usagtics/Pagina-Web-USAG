@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #1c3065;
+  --color-brand-dark: #13224a;
+  --color-brand-light: #eef2f8;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-surface: #f8fafc;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+@theme inline {
+  --font-sans: var(--font-poppins), sans-serif;
+}
