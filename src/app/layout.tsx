@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BotonSubir } from "@/components/ui/BotonSubir";
 import { siteConfig } from "@/app/data/navigation";
+import { BarraFlotante } from "@/components/ui/BarraFlotante";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -29,6 +30,7 @@ export default function RootLayout({
         <div className="flex-1">{children}</div>
         <Footer />
         <BotonSubir />
+        <BarraFlotante />
       </body>
     </html>
   );

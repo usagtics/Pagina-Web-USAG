@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { Container } from "@/components/layout/Container";
 import { navLinks, siteConfig, whatsappConfig } from "@/app/data/navigation";
 
@@ -80,7 +81,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#162252] shadow-sm transition-colors duration-200 hover:bg-white/90"
             >
-              <MessageCircle className="h-4 w-4 text-[#162252]" />
+              <FaWhatsapp className="h-4 w-4 text-[#162252]" />
               {whatsappConfig.label}
             </a>
           </div>
@@ -138,7 +139,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#162252] transition-colors hover:bg-white/90"
             >
-              <MessageCircle className="h-4 w-4 text-[#162252]" />
+              <FaWhatsapp className="h-4 w-4 text-[#162252]" />
               {whatsappConfig.label}
             </a>
           </div>

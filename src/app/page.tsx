@@ -7,19 +7,23 @@ import { OfertaSection } from "@/components/sections/Home/OfertaSection";
 import { BeneficiosSection } from "@/components/sections/Home/BeneficiosSection";
 import { EstadisticasSection } from "@/components/sections/Home/EstadisticasSection";
 import { RecorridosSection } from "@/components/sections/Home/RecorridosSection";
+import { NoticiasSection } from "@/components/sections/Noticias/NoticiasSection";
+import { PlataformasSection } from "@/components/sections/Home/PlataformasSection";
 
 export default function HomePage() {
   return (
     <main>
       <HeroSection />
+      <PlataformasSection />
       <CintilloQuienesSomos />
       <IdentidadSection />
       <CintilloSection />
       <OfertaSection />
       <BeneficiosSection />
       <EstadisticasSection />
-      <RecorridosSection />
+      <NoticiasSection />
       <ScholarshipBanner />
+      <RecorridosSection />
     </main>
   );
 }

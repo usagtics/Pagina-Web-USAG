@@ -3,7 +3,6 @@ import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { OfertaSlider } from "@/components/features/OfertaSlider";
 import { homeData } from "@/app/data/home";
-import { fetchExternalImage } from "next/dist/server/image-optimizer";
 
 export function OfertaSection() {
   const { ofertaEducativa } = homeData;

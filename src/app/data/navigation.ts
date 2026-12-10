@@ -1,11 +1,12 @@
 export const siteConfig = {
   name: "Universidad San Andrés de Guanajuato",
   shortName: "USAG",
+  logo: "/logo-usag-menu.png",
   description:
     "Formación profesional con rigor académico, enfoque práctico y validez oficial.",
   contact: {
-    phone: "(477) 1154901",
-    email: "admisiones@usag.edu.mx",
+    phone: "(477) 399 6169",
+    email: "admisiones@usaguanajuato.edu.mx",
     address: "León, Guanajuato, México",
   },
 };
@@ -38,6 +39,25 @@ export const footerColumns = [
     ],
   },
 ];
+
+export const socialLinks = [
+  {
+    id: "facebook",
+    name: "Facebook",
+    href: "https://www.facebook.com/USAGTO",
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    href: "https://www.instagram.com/orgullousag",
+  },
+  {
+    id: "tiktok",
+    name: "TikTok",
+    href: "https://www.tiktok.com/@usagleongto",
+  },
+] as const;
+
 export const whatsappConfig = {
   phone: "477 399 6169",
   label: "Información",
