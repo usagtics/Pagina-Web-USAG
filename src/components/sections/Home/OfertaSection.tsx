@@ -26,7 +26,7 @@ export function OfertaSection() {
             </div>
 
             <div className="mt-8">
-              <Button href={ofertaEducativa.cta.href} variant="primary">
+              <Button href="/oferta" variant="primary">
                 {ofertaEducativa.cta.label}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>

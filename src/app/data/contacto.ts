@@ -54,7 +54,7 @@ export const contactoData = {
       "Bachillerato Tecnológico con Carrera Técnica en Enfermería General",
     ],
     "TSU y Diplomados": [
-      "TSU en Radiología e Imagen",
+      "Técnico Superior Universitario en Radiología e Imagen",
       "Diplomado Auxiliar en Enfermería",
       "Diplomado en Ingeniería Mecánica",
     ],
@@ -65,6 +65,7 @@ export const contactoData = {
       "Licenciatura en Enfermería Industrial",
       "Licenciatura en Radiología e Imagen",
       "Nivelación en Radiología e Imagen",
+      "Equivalencia Licenciatura en Radiología e Imagen",
       "Licenciatura en Podología",
       "Licenciatura en Podología (Para Técnicos)",
       "Licenciatura en Podología (Nivelación por Experiencia)",
@@ -73,12 +74,12 @@ export const contactoData = {
       "Licenciatura en Derecho",
       "Licenciatura en Administración y Estrategias de Negocios",
       "Licenciatura en Enseñanza del Inglés",
-      "Licenciatura en Software y Sistemas",
     ],
     Ingenierías: [
       "Ingeniería Industrial",
       "Licenciatura en Ingeniería Mecánica y Electrónica Automotriz",
       "Licenciatura en Ingeniería y Electrónica Automotriz (Nivelación para Técnicos)",
+      "Licenciatura en Ingeniería en Software y Sistemas",
     ],
     "Especialidades y Posgrados": [
       "Especialidad en Enfermería en Cuidados Intensivos",

@@ -11,6 +11,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { PageHero } from "@/components/sections/PageHero";
 import { PlanEstudios } from "@/components/features/Oferta/PlanEstudios";
 import { ProgramaCostos } from "@/components/sections/Oferta/ProgramaCostos";
 import { ofertaData } from "@/app/data/oferta";
@@ -29,9 +30,23 @@ export default async function ProgramaDetallePage({
 
   if (!programa) notFound();
 
+  const eyebrow = programa.rvoe
+    ? `${programa.nivel} · ${programa.rvoe}`
+    : programa.nivel;
+
   return (
-    <main className="bg-[#F7F9FC] py-12 lg:py-16">
-      <Container className="max-w-7xl">
+    <main className="bg-[#F7F9FC]">
+      <PageHero
+        eyebrow={eyebrow}
+        titulo={programa.nombre}
+        descripcion={programa.resumen}
+        imagenFondo={programa.imagenHero ?? "/Ofertas-Hero/default.jpg"}
+        imagenAlt={programa.nombre}
+        ctaPrimario={{ label: "Calcular beca", href: "/becas" }}
+        ctaSecundario={{ label: "Proceso de admisión", href: "/admisiones" }}
+      />
+
+      <Container className="max-w-7xl py-10 lg:py-14">
         <Link
           href="/oferta"
           className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-brand/80 uppercase transition-colors hover:text-brand"
@@ -40,23 +55,8 @@ export default async function ProgramaDetallePage({
           Volver a Oferta Educativa
         </Link>
 
-        <section className="mt-6 rounded-3xl border border-border bg-white p-6 shadow-xs sm:p-10">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span className="rounded-full bg-brand/8 px-3 py-1 text-brand">
-              {programa.nivel}
-            </span>
-            {programa.rvoe && (
-              <span className="rounded-full border border-border px-3 py-1 text-muted">
-                {programa.rvoe}
-              </span>
-            )}
-          </div>
-
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
-            {programa.nombre}
-          </h1>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-6 rounded-3xl border border-border bg-white p-6 shadow-xs sm:p-8">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex items-start gap-3">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
               <div>

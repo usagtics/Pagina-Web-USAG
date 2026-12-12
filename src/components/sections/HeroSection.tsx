@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { CampusCarousel } from "@/components/features/CampusCarousel";
@@ -31,6 +33,14 @@ export function HeroSection() {
                 {hero.secondaryCta.label}
               </Button>
             </div>
+
+            <Link
+              href="/laboratorios"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+            >
+              Conoce nuestros laboratorios especializados
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <div className="lg:col-span-7">
