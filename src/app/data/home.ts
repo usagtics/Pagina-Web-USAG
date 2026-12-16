@@ -25,10 +25,42 @@ export const homeData = {
   },
 
   scholarshipBanner: {
+    eyebrow: "Simulador en línea",
     title: "¿Quieres conocer el costo real de tu colegiatura?",
     description:
       "Utiliza nuestra calculadora para estimar tu porcentaje de beca académica según tu promedio y modalidad, sin compromisos ni registros obligatorios.",
     cta: { label: "Ir a la calculadora de becas", href: "/becas" },
+    mascot: {
+      src: "/leoncito.png",
+      alt: "Mascota USAG",
+    },
+    beneficios: ["Cálculo inmediato", "Sin registro previo", "Descarga en PDF"],
+    tipos: [
+      {
+        id: "academica",
+        titulo: "Académica",
+        porcentaje: "Hasta 40%",
+        detalle: "Según tu promedio",
+      },
+      {
+        id: "convenio",
+        titulo: "Convenio",
+        porcentaje: "25%",
+        detalle: "Empresas e instituciones",
+      },
+      {
+        id: "egresado",
+        titulo: "Egresado",
+        porcentaje: "20%",
+        detalle: "Continuidad USAG",
+      },
+      {
+        id: "deportiva",
+        titulo: "Deportiva / Cultural",
+        porcentaje: "15%",
+        detalle: "Equipos representativos",
+      },
+    ] as const,
   },
   identidad: {
     mision:
@@ -151,7 +183,6 @@ export const homeData = {
     title: "Recorrido Virtual de Nuestros Campus",
     description:
       "Conoce y visita las instalaciones de nuestros Campus, a través de nuestro recorrido virtual.",
-    footerText: "¿Quieres vivir la experiencia USAG?",
     mascot: {
       src: "/virtual-tour-usag.png",
       alt: "Mascota USAG con lentes de realidad virtual",

@@ -14,6 +14,7 @@ export default function HomePage() {
   return (
     <main>
       <HeroSection />
+      <ScholarshipBanner />
       <PlataformasSection />
       <CintilloQuienesSomos />
       <IdentidadSection />
@@ -22,7 +23,7 @@ export default function HomePage() {
       <BeneficiosSection />
       <EstadisticasSection />
       <NoticiasSection />
-      <ScholarshipBanner />
+
       <RecorridosSection />
     </main>
   );

@@ -72,6 +72,15 @@ export function Navbar() {
                 </Link>
               );
             })}
+
+            <a
+              href="/reglamentousag.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative py-1 text-sm font-medium text-white/80 transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-white after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100"
+            >
+              Reglamento
+            </a>
           </nav>
 
           <div className="hidden shrink-0 md:block">
@@ -131,6 +140,16 @@ export function Navbar() {
                 </Link>
               );
             })}
+
+            <a
+              href="/reglamentousag.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-md px-3 py-2 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              Reglamento
+            </a>
           </nav>
           <div className="mt-4 border-t border-white/15 pt-4">
             <a
