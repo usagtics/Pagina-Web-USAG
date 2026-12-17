@@ -1,4 +1,8 @@
-import type { DatosAspirante } from "./ModalComprobante";
+export interface DatosAspirante {
+  nombre: string;
+  correo: string;
+  telefono: string;
+}
 
 const formatoMXN = new Intl.NumberFormat("es-MX", {
   style: "currency",

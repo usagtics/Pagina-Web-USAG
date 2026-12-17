@@ -7,6 +7,7 @@ import {
   ChevronRight,
   FileText,
   GraduationCap,
+  Loader2,
   Mail,
   Phone,
   User,
@@ -29,8 +30,11 @@ export function ContactoForm() {
     telefono: "",
     grado: "",
     programa: "",
+    website: "",
   });
+  const [enviando, setEnviando] = useState(false);
   const [enviado, setEnviado] = useState(false);
+  const [error, setError] = useState("");
 
   const programas = form.grado
     ? (contactoData.programasPorGrado[form.grado] ?? [])
@@ -44,8 +48,45 @@ export function ContactoForm() {
     }));
   };
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setEnviando(true);
+    setError("");
+
+    try {
+      const res = await fetch("/api/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre:
+            `${form.nombre} ${form.apellidoPaterno} ${form.apellidoMaterno}`.trim(),
+          correo: form.correo,
+          telefono: form.telefono,
+          grado: form.grado,
+          programa: form.programa,
+          website: form.website,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(
+          data.error || "No se pudo enviar tu solicitud. Intenta de nuevo.",
+        );
+        return;
+      }
+
+      setEnviado(true);
+    } catch {
+      setError("Error de conexión. Verifica tu internet e intenta nuevamente.");
+    } finally {
+      setEnviando(false);
+    }
+  };
+
   const whatsappMensaje = encodeURIComponent(
-    `Hola, soy ${form.nombre} ${form.apellidoPaterno}. Me interesa recibir información sobrer ${form.programa || form.grado || "la oferta educativa"} en USAG. Mi correo es ${form.correo} y mi teléfono ${form.telefono}.`,
+    `Hola, soy ${form.nombre} ${form.apellidoPaterno}. Me interesa recibir información sobre ${form.programa || form.grado || "la oferta educativa"} en USAG. Mi correo es ${form.correo} y mi teléfono ${form.telefono}.`,
   );
 
   return (
@@ -56,11 +97,12 @@ export function ContactoForm() {
             <CheckCircle2 className="h-8 w-8" />
           </div>
           <h2 className="mt-4 text-xl font-semibold text-brand">
-            ¡Solicitud lista, {form.nombre}!
+            ¡Solicitud enviada, {form.nombre}!
           </h2>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-            Para una atención más rápida, envía tus datos directamente a nuestro
-            WhatsApp de admisiones.
+            Recibimos tus datos en admisiones y nos pondremos en contacto
+            contigo. Si prefieres atención inmediata, también puedes escribirnos
+            por WhatsApp.
           </p>
           <a
             href={`https://wa.me/524778420513?text=${whatsappMensaje}`}
@@ -69,24 +111,29 @@ export function ContactoForm() {
             className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-95"
           >
             <FaWhatsapp className="h-5 w-5" />
-            Enviar solicitud por WhatsApp
+            Enviar también por WhatsApp
           </a>
           <button
             type="button"
             onClick={() => setEnviado(false)}
             className="mt-4 text-xs font-medium text-muted underline-offset-4 hover:text-brand hover:underline"
           >
-            Editar mis datos
+            Enviar otra solicitud
           </button>
         </div>
       ) : (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setEnviado(true);
-          }}
-          className="space-y-4"
-        >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={form.website}
+            onChange={(e) => update("website", e.target.value)}
+            className="hidden"
+            aria-hidden="true"
+          />
+
           <div className="relative">
             <User className={iconClass} />
             <input
@@ -188,6 +235,12 @@ export function ContactoForm() {
             </select>
           </div>
 
+          {error && (
+            <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-center text-xs font-medium text-red-700">
+              {error}
+            </p>
+          )}
+
           <p className="pt-1 text-center text-xs leading-relaxed text-muted">
             Al hacer clic en &ldquo;Solicitar información&rdquo;, reconoces
             haber leído nuestro{" "}
@@ -202,10 +255,20 @@ export function ContactoForm() {
 
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand/90"
+            disabled={enviando}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-70"
           >
-            Solicitar información
-            <ChevronRight className="h-4 w-4" />
+            {enviando ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Enviando solicitud...
+              </>
+            ) : (
+              <>
+                Solicitar información
+                <ChevronRight className="h-4 w-4" />
+              </>
+            )}
           </button>
         </form>
       )}
